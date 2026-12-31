@@ -11,10 +11,50 @@ theme.onclick = () => {
   localStorage.theme = root.classList.contains('light') ? 'light' : 'dark';
 };
 const language = find('#lang');
-language.onclick = () => {
-  language.textContent = root.lang.toUpperCase();
-  root.lang = root.lang === 'ko' ? 'en' : 'ko';
-};
+let messages = {};
+let requestId = 0;
+const supported = ['ko', 'en', 'ja'];
+const nodes = [...document.querySelectorAll('[data-i18n]')];
+const attributes = [
+  [theme, 'aria-label', 'theme'],
+  [find('#menu'), 'aria-label', 'menu'],
+  [find('dialog button'), 'aria-label', 'close'],
+  [find('#resume'), 'title', 'print'],
+  ...Array.from(document.querySelectorAll('[data-alt]'), img => [img, 'alt', img.dataset.alt])
+];
+function updateUnits() {
+  document.querySelectorAll('[data-count]').forEach(node => {
+    const count = node.dataset.count;
+    node.textContent = count + (messages[count === '1' ? 'single' : 'unit'] ?? '개');
+  });
+}
+async function switchLanguage(code) {
+  const id = ++requestId;
+  const notice = find('#notice');
+  notice.textContent = '';
+  try {
+    const response = await fetch('locales/' + code + '.json');
+    if (!response.ok) throw new Error(response.status);
+    const dict = await response.json();
+    if (id !== requestId) return;
+    const keys = [...nodes.map(n => n.dataset.i18n), ...attributes.map(a => a[2]), 'unit','single','copy','error'];
+    if (!keys.every(k => typeof dict[k] === 'string')) throw new Error('Incomplete locale');
+    messages = dict;
+    nodes.forEach(n => { n.textContent = dict[n.dataset.i18n]; });
+    attributes.forEach(([node, attr, key]) => node.setAttribute(attr, dict[key]));
+    document.querySelectorAll('.copy').forEach(n => n.title = dict.copy);
+    root.lang = language.value = code;
+    updateUnits();
+    try { localStorage.setItem('portfolioLanguage', code); } catch {}
+  } catch {
+    if (id !== requestId) return;
+    language.value = root.lang;
+    notice.textContent = messages.error || '언어 파일을 불러오지 못했습니다.';
+  }
+}
+language.onchange = () => switchLanguage(language.value);
+const saved = localStorage.getItem('portfolioLanguage');
+switchLanguage(supported.includes(saved) ? saved : 'ko');
 function menu(open){
   find('#links').classList.toggle('open',open);
   find('#menu').setAttribute('aria-expanded',String(open));
@@ -46,7 +86,7 @@ document.querySelectorAll('.copy').forEach(button => {
       button.textContent = '✓ '+value;
       setTimeout(() => button.textContent = value,1500);
     } catch {
-      window.prompt('Copy',value);
+      window.prompt(messages.copy || 'Copy',value);
     }
   };
 });
@@ -71,14 +111,12 @@ fetch('activity.json').then(response => response.json()).then(data => {
   for (const [name, count] of data.languages) {
     const item = document.createElement('li');
     item.append(name);
-    for (const lang of ['ko', 'en']) {
-      const unit = document.createElement('span');
-      unit.lang = lang;
-      unit.textContent = lang === 'ko' ? count+'개' : count+(count === 1 ? ' repo' : ' repos');
-      item.append(unit);
-    }
+    const unit = document.createElement('span');
+    unit.dataset.count = count;
+    item.append(unit);
     find('#languages ul').append(item);
   }
+  updateUnits();
   for(const [hash,title] of data.commits)
     addLink('#commits','https://github.com/rigizer/galaxybook3go-ubuntu/commit/'+hash,hash+'  '+title);
   for(const [title,url] of data.posts)

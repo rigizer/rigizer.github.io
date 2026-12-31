@@ -3,7 +3,11 @@
 *{box-sizing:border-box}
 :root{--bg:#090d17;--panel:#101725;--line:#243046;--ink:#f0f5ff;--soft:#a6b3ca;--blue:#77a6ff;--accent:#356bfc;color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:70px}
 :root.light{--bg:#fafbff;--panel:white;--line:#dce3ef;--ink:#101931;--soft:#475875;--blue:#1b52d8;color-scheme:light}
-html:lang(ko) span[lang=en],html:lang(en) [lang=ko]{display:none}
+html:lang(en) .person strong + span {display:none}
+html:lang(ja) body, html:lang(ja) .hero {word-break:normal;line-break:strict}
+#lang {background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:9px;height:37px;padding:0 6px;font:inherit;font-size:14px;cursor:pointer}
+#notice:not(:empty){position:absolute;top:100%;right:5%;padding:8px;background:var(--panel)}
+@media(max-width:370px){nav .logo img{display:none}#lang{padding:0;font-size:13px}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Pretendard Variable",Arial,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 .wrap{width:min(1136px,90%);margin:auto}
 nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);z-index:5;border-bottom:1px solid var(--line)}
