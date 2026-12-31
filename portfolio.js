@@ -68,7 +68,17 @@ fetch('activity.json').then(response => response.json()).then(data => {
     if(node) node.textContent = '★ '+stars+' · '+forks+' forks';
   }
   find('#release').textContent = data.release+' ↗';
-  find('#languages').textContent = 'Public repos · '+data.languages.map(([lang,n])=>lang+' '+n).join(' / ');
+  for (const [name, count] of data.languages) {
+    const item = document.createElement('li');
+    item.append(name);
+    for (const lang of ['ko', 'en']) {
+      const unit = document.createElement('span');
+      unit.lang = lang;
+      unit.textContent = lang === 'ko' ? count+'개' : count+(count === 1 ? ' repo' : ' repos');
+      item.append(unit);
+    }
+    find('#languages ul').append(item);
+  }
   for(const [hash,title] of data.commits)
     addLink('#commits','https://github.com/rigizer/galaxybook3go-ubuntu/commit/'+hash,hash+'  '+title);
   for(const [title,url] of data.posts)
