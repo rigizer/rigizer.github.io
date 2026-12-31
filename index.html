@@ -2,14 +2,14 @@
 <html lang="ko">
     <head>
         <meta charset="utf-8">
-        <title>codespeed: 홈</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+        <title>한재용 · Backend &amp; AI Developer</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
 
         <meta property="og:type" content="website">
         <meta property="og:url" content="https://rigizer.github.io/">
-        <meta property="og:title" content="codespeed">
+        <meta property="og:title" content="한재용 · Backend &amp; AI Developer">
         <meta property="og:image" content="https://rigizer.github.io/images/jyhan.png">
-        <meta property="og:description" content="codespeed">
+        <meta property="og:description" content="백엔드 서비스와 AI Agent, ARM64 Linux 프로젝트를 소개합니다.">
         <meta property="og:site_name" content="codespeed">
         <meta property="og:locale" content="ko_KR">
 
@@ -385,6 +385,16 @@
             #projects .project-item { padding: 1.25rem 0; }
             #projects .project-divider { height: 1px; background: rgba(0,0,0,0.06); margin: .5rem 0 1rem; }
             [data-bs-theme="dark"] #projects .project-divider { background: rgba(255,255,255,0.04); }
+            section, header { scroll-margin-top: 5rem; }
+            .hero, #projects, .timeline-content { word-break: keep-all; overflow-wrap: anywhere; }
+            .work { border-top: 1px solid var(--bs-border-color); padding: 1.6rem 0; }
+            .work h3 { font-weight: 700; font-size: 1.35rem; }
+            .work small { color: var(--bs-secondary-color); }
+            .work p { line-height: 1.8; margin-bottom: .5rem; }
+            @media (max-width: 575px) {
+                .section-title { font-size: 1.85rem; }
+                .hero { padding: 6rem 0 3rem; }
+            }
         </style>
     </head>
     <body data-bs-theme="light">
@@ -394,7 +404,7 @@
                 <div class="d-flex align-items-center">
                     <div class="theme-switch-wrapper me-3">
                         <label class="theme-switch" for="checkbox">
-                            <input type="checkbox" id="checkbox" />
+                            <input type="checkbox" id="checkbox" aria-label="다크 모드" />
                             <div class="slider round">
                                 <!-- 아이콘: 라이트 -> 해, 다크 -> 달 -->
                                 <i id="themeSliderIcon" class="fa-solid fa-sun" aria-hidden="true" style="pointer-events:none;"></i>
@@ -407,7 +417,7 @@
                 </div>
                 <div class="collapse navbar-collapse" id="navbarToggleExternalContent">
                     <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                        <li class="nav-item"><a class="nav-link" href="#">소개</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">소개</a></li>
                         <li class="nav-item"><a class="nav-link" href="#history">연혁</a></li>
                         <li class="nav-item"><a class="nav-link" href="#projects">SW 프로젝트</a></li>
                         <li class="nav-item"><a class="nav-link" href="#gallery">갤러리</a></li>
@@ -423,15 +433,14 @@
                 <img class="profile-img-hero mb-4" src="./images/jyhan.png" alt="Profile Image">
                 <h1 class="font-gabrito">한재용</h1>
                 <h5 class="font-gabrito">韓在鎔, Jaeyong Han</h5>
-                <p class="text-muted" style="white-space: pre-line;">첫 번째 사랑은 Java,
-                    두 번째 사랑은 Spring,
-                    마지막 사랑은 Docker.
-                    SW개발과 Linux라면 사족을 못 쓰는 개발자입니다.
-                </p>
+                <p class="fw-semibold text-primary-emphasis mt-3">Backend / AI Developer</p>
+                <p>교육·이커머스·통신 분야에서 백엔드 서비스와 AI Agent를 개발합니다.<br>
+                    Linux를 좋아하고, 한 번 겪은 문제는 원인과 해결 과정을 기록합니다.</p>
                 <p class="text-muted" style="white-space: pre-line;">🎂 1996. 06. 05. (만 <span id="age"></span>세)
                     ✉️ <a href="mailto:rigizer@gmail.com">rigizer@gmail.com</a></p>
-                <div class="d-flex justify-content-center gap-2 mt-4">
-                    <a class="btn btn-primary" href="https://github.com/rigizer" target="_blank"><i class="fab fa-github me-1"></i> Github</a>
+                <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+                    <a class="btn btn-primary" href="https://github.com/rigizer" target="_blank"><i class="fab fa-github me-1"></i> GitHub</a>
+                <a class="btn btn-outline-primary" href="https://codespeed.tistory.com">기술 블로그</a>
                     <a class="btn btn-info text-white" href="https://www.rocketpunch.com/@rigizer" target="_blank"><i class="fa-solid fa-rocket me-1"></i> RocketPunch</a>
                     <a class="btn btn-secondary" href="https://linkedin.com/in/rigizer" target="_blank"><i class="fab fa-linkedin me-1"></i> LinkedIn</a>
                 </div>
@@ -450,7 +459,9 @@
                                     <div class="timeline-content">
                                         <p class="timeline-date mb-2">2026.08 - 2026.12 (5개월)</p>
                                         <h5>SK텔레콤, AI Agent 엔지니어</h5>
-                                        <p>- SK Telecom 사내 시스템 AX(인공지능 전환) 고도화
+                                        <p>AX기술지원팀에서 원문 노출을 줄이는 Z.E.Z. 프로젝트에 참여했습니다.</p>
+                                        <p><strong>세무전표 검토</strong> · LLM으로 전표와 증빙자료를 검토하고 전자결재 화면에 표시할 결과를 생성합니다.</p>
+                                        <p><strong>가족등록</strong> · OCR로 증명서에서 가족관계를 읽고 기존 등록 여부와 관계를 확인해 등록 절차로 연결합니다.
                                         </p>
                                     </div>
                                 </li>
@@ -540,9 +551,9 @@
                                             - 8기 2학기 특화, 자율PJT 반장, 구미캠퍼스 지역대표
                                             🏆️ [2022.11.25] <a href="https://github.com/rigizer/cobalt_coffee" target="_blank">1학기 최종 프로젝트 최우수상 (1등)</a>
                                             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(스마트스토어 부문, 카페 커피주문 앱, 팀장)
-                                            🏆️ [2023.02.17] <a href="https://github.com/rigizer/kiosk-bp" taget="_blank">2학기 1차 프로젝트 우수상 (1등)</a>
+                                            🏆️ [2023.02.17] <a href="https://github.com/rigizer/kiosk-bp" target="_blank">2학기 1차 프로젝트 우수상 (1등)</a>
                                             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(웹IoT 부문, 우산대여 키오스크, 팀장)
-                                            🏆️ [2023.04.07] <a href="https://github.com/rigizer/carborn" target="_blank">2학기 2차 프로젝트 우수상 (3등)</a>
+                                            🏆️ [2023.04.07] 2학기 2차 프로젝트 우수상 (3등)
                                             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(블록체인 부문, 중고차 거래 플랫폼, 팀장)
                                             🏆️ [2023.05.19] <a href="https://github.com/rigizer/codespeed" target="_blank">2학기 3차 프로젝트 우수상 (2등)</a>
                                             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(자유 부문, AI기반 모의면접 앱, 팀장)
@@ -634,95 +645,110 @@
                 <div class="container">
                     <h2 class="section-title">SW 프로젝트</h2>
 
-                    <div class="project-item">
-                        <div class="row align-items-center g-4">
-                            <div class="col-12">
-                                <h3 class="mb-2">아이 북 유</h3>
-                                <h6 class="text-muted mb-2">동네 도서 리뷰 App</h6>
-                                <p class="text-muted mb-3">기간: 2024.09 - 2025.01 · 역할: 팀장 / 백엔드</p>
-                                <p>동네 도서 리뷰 App은 사용자가 지역 도서관의 도서를 검색하고, 리뷰를 작성할 수 있는 시스템입니다. 백엔드에는 Spring Boot와 MySQL을 사용했고, 프론트엔드는 React로 구성되어 있습니다. 배포는 AWS Elastic Beanstalk를 활용했습니다.</p>
-                                <p class="mt-3"><a href="#" class="btn btn-primary btn-sm" aria-label="프로젝트 보기">자세히 보기</a></p>
-                            </div>
-                        </div>
+                    <div class="row g-3 mb-5">
+                        <div class="col-md-4"><strong>Backend</strong><br>Java · Spring Boot · JPA · MyBatis</div>
+                        <div class="col-md-4"><strong>AI Agent</strong><br>Python · Node.js · LLM · OCR</div>
+                        <div class="col-md-4"><strong>Infra</strong><br>Linux · Docker · Jenkins · Nginx</div>
                     </div>
-                    <div class="project-divider" aria-hidden="true"></div>
+                    <article class="work row mx-0 gy-2">
+                        <div class="col-md-4 px-0">
+                            <h3>갤럭시북3 Go에 Ubuntu 이식</h3>
+                            <small>ARM64 · Linux · GitHub Actions</small>
+                        </div>
+                        <div class="col-md-8 px-0 ps-md-4">
+                            <p>갤럭시북3 Go 5G에서 Ubuntu 26.04를 사용하기 위해 커널 패치와 디바이스 트리, 드라이버 4종을 직접 개발했습니다. 부팅 이미지 빌드와 배포를 자동화했습니다.</p>
 
-                    <div class="project-item">
-                        <div class="row align-items-center g-4">
-                            <div class="col-12">
-                                <h3 class="mb-2">코드스피드</h3>
-                                <h6 class="text-muted mb-2">IT 취업준비생을 위한 모의 AI 면접 App</h6>
-                                <p class="text-muted mb-3">기간: 2024.09 - 2025.01 · 역할: 팀장 / 백엔드</p>
-                                <p>IT취업준비생을 위한 AI면접 App은 사용자가 AI와 모의 면접을 진행하며 피드백을 받을 수 있는 시스템입니다. 음성 인식, 자연어 처리 기술을 활용하여 면접 질문을 생성하고, 사용자의 답변을 분석합니다. 백엔드에는 Spring Boot와 MongoDB를 사용했고, 프론트엔드는 React로 구성되어 있습니다. 배포는 AWS Lambda를 활용했습니다.</p>
-                                <p class="mt-3"><a href="#" class="btn btn-primary btn-sm" aria-label="프로젝트 보기">자세히 보기</a></p>
-                            </div>
+                            <a href="https://github.com/rigizer/galaxybook3go-ubuntu" aria-label="갤럭시북3 Go에 Ubuntu 이식 GitHub 저장소">GitHub ↗</a> · <a href="https://github.com/rigizer/galaxybook3go-ubuntu/releases">릴리스 ↗</a>
                         </div>
-                    </div>
-                    <div class="project-divider" aria-hidden="true"></div>
+                    </article>
+                    <article class="work row mx-0 gy-2">
+                        <div class="col-md-4 px-0">
+                            <h3>실시간 공유 메모장</h3>
+                            <small>Socket.IO · 파일 저장</small>
+                        </div>
+                        <div class="col-md-8 px-0 ps-md-4">
+                            <p>10개 채널에서 여러 사용자가 함께 메모를 편집합니다. 변경 사항을 즉시 전파하고 파일로 저장해 서버를 재시작해도 내용을 복원합니다.</p>
 
-                    <div class="project-item">
-                        <div class="row align-items-center g-4">
-                            <div class="col-12">
-                                <h3 class="mb-2">카본</h3>
-                                <h6 class="text-muted mb-2">중고차 거래 플랫폼</h6>
-                                <p class="text-muted mb-3">기간: 2024.09 - 2025.01 · 역할: 팀장 / 백엔드</p>
-                                <p>중고차 거래 플랫폼은 사용자 간의 중고차 거래를 지원하는 시스템입니다. 차량 등록, 검색, 거래 제안 기능을 제공합니다. 백엔드에는 Spring Boot와 MySQL을 사용했고, 실시간 알림을 위해 WebSocket을 도입했습니다. 프론트엔드는 Vue.js로 구성되어 있으며, 배포는 AWS Elastic Beanstalk를 활용했습니다.</p>
-                                <p class="mt-3"><a href="#" class="btn btn-primary btn-sm" aria-label="프로젝트 보기">자세히 보기</a></p>
-                            </div>
+                            <a href="https://github.com/rigizer/notepad" aria-label="실시간 공유 메모장 GitHub 저장소">GitHub ↗</a>
                         </div>
-                    </div>
-                    <div class="project-divider" aria-hidden="true"></div>
+                    </article>
+                    <article class="work row mx-0 gy-2">
+                        <div class="col-md-4 px-0">
+                            <h3>아이 북 유</h3>
+                            <small>Spring Boot · JPA · MariaDB</small>
+                        </div>
+                        <div class="col-md-8 px-0 ps-md-4">
+                            <p>주변 도서관의 대출 가능 여부를 확인하고 위치와 함께 서평을 공유하는 앱입니다. 2인 팀에서 백엔드 API, DB 설계, 배포 자동화를 맡았습니다.</p>
+                            <p class="fw-semibold text-primary-emphasis">2024 도서관 데이터 활용 공모전 한국콘텐츠진흥원장상</p>
+                            <a href="https://github.com/project-ibooku/library-backend" aria-label="아이 북 유 GitHub 저장소">GitHub ↗</a>
+                        </div>
+                    </article>
+                    <article class="work row mx-0 gy-2">
+                        <div class="col-md-4 px-0">
+                            <h3>코드스피드</h3>
+                            <small>Java 17 · Spring Boot · Jenkins</small>
+                        </div>
+                        <div class="col-md-8 px-0 ps-md-4">
+                            <p>기술 면접 질문에 음성으로 답하고 AI 채점과 표정 분석 결과를 확인하는 Android 앱입니다.</p>
+                            <p class="fw-semibold text-primary-emphasis">SSAFY 자율 프로젝트 우수상 · 2위</p>
+                            <a href="https://github.com/rigizer/codespeed" aria-label="코드스피드 GitHub 저장소">GitHub ↗</a>
+                        </div>
+                    </article>
+                    <article class="work row mx-0 gy-2">
+                        <div class="col-md-4 px-0">
+                            <h3>카본</h3>
+                            <small>Spring Boot · Klaytn · AWS EC2</small>
+                        </div>
+                        <div class="col-md-8 px-0 ps-md-4">
+                            <p>블록체인 기반 중고차 거래 플랫폼 개발팀을 이끌었습니다.</p>
+                            <p class="fw-semibold text-primary-emphasis">SSAFY 특화 프로젝트 우수상 · 3위</p>
 
-                    <div class="project-item">
-                        <div class="row align-items-center g-4">
-                            <div class="col-12">
-                                <h3 class="mb-2">비피</h3>
-                                <h6 class="text-muted mb-2">우산대여 키오스크</h6>
-                                <p class="text-muted mb-3">기간: 2024.09 - 2025.01 · 역할: 팀장 / 백엔드</p>
-                                <p>우산대여 키오스크는 사용자가 간편하게 우산을 대여하고 반납할 수 있는 시스템입니다. QR코드를 통한 대여/반납, 실시간 재고 확인, 결제 기능을 제공합니다. 백엔드에는 Spring Boot와 MongoDB를 사용했고, 데이터 처리를 위해 RabbitMQ를 도입했습니다. 프론트엔드는 Angular로 구성되어 있으며, 배포는 AWS Lambda를 활용했습니다.</p>
-                                <p class="mt-3"><a href="#" class="btn btn-primary btn-sm" aria-label="프로젝트 보기">자세히 보기</a></p>
-                            </div>
                         </div>
-                    </div>
-                    <div class="project-divider" aria-hidden="true"></div>
+                    </article>
+                    <article class="work row mx-0 gy-2">
+                        <div class="col-md-4 px-0">
+                            <h3>비피</h3>
+                            <small>Spring Boot · FastAPI · Raspberry Pi</small>
+                        </div>
+                        <div class="col-md-8 px-0 ps-md-4">
+                            <p>QR 코드로 우산을 대여하고 반납하는 키오스크입니다. 6인 팀을 이끌며 지점 조회와 원격 관리 API, 키오스크 서버를 개발했습니다.</p>
+                            <p class="fw-semibold text-primary-emphasis">SSAFY 공통 프로젝트 우수상 · 1위</p>
+                            <a href="https://github.com/rigizer/kiosk-bp" aria-label="비피 GitHub 저장소">GitHub ↗</a>
+                        </div>
+                    </article>
+                    <article class="work row mx-0 gy-2">
+                        <div class="col-md-4 px-0">
+                            <h3>코발트 커피</h3>
+                            <small>Kotlin · Spring Boot · MyBatis</small>
+                        </div>
+                        <div class="col-md-8 px-0 ps-md-4">
+                            <p>2인 팀의 팀장으로 카페 주문 앱의 상품·장바구니·쿠폰 API와 Android 주문 내역, 결제 완료 화면을 구현했습니다.</p>
+                            <p class="fw-semibold text-primary-emphasis">SSAFY 관통 프로젝트 최우수상 · 1위</p>
+                            <a href="https://github.com/rigizer/cobalt_coffee" aria-label="코발트 커피 GitHub 저장소">GitHub ↗</a>
+                        </div>
+                    </article>
+                    <article class="work row mx-0 gy-2">
+                        <div class="col-md-4 px-0">
+                            <h3>LMS-X</h3>
+                            <small>Java · MyBatis · Docker</small>
+                        </div>
+                        <div class="col-md-8 px-0 ps-md-4">
+                            <p>수강 신청부터 출석, 과제, 평가까지 관리하는 교육기관용 서비스입니다. 6인 팀에서 초기 구성과 DB 스키마, 강사 기능을 담당했습니다.</p>
 
-                    <div class="project-item">
-                        <div class="row align-items-center g-4">
-                            <div class="col-12">
-                                <h3 class="mb-2">코발트 커피</h3>
-                                <h6 class="text-muted mb-2">커피 주문 App</h6>
-                                <p class="text-muted mb-3">기간: 2024.09 - 2025.01 · 역할: 팀장 / 백엔드</p>
-                                <p>우산대여 키오스크는 사용자가 간편하게 우산을 대여하고 반납할 수 있는 시스템입니다. QR코드를 통한 대여/반납, 실시간 재고 확인, 결제 기능을 제공합니다. 백엔드에는 Spring Boot와 MongoDB를 사용했고, 데이터 처리를 위해 RabbitMQ를 도입했습니다. 프론트엔드는 Angular로 구성되어 있으며, 배포는 AWS Lambda를 활용했습니다.</p>
-                                <p class="mt-3"><a href="#" class="btn btn-primary btn-sm" aria-label="프로젝트 보기">자세히 보기</a></p>
-                            </div>
+                            <a href="https://github.com/rigizer/LMS-X" aria-label="LMS-X GitHub 저장소">GitHub ↗</a>
                         </div>
-                    </div>
-                    <div class="project-divider" aria-hidden="true"></div>
+                    </article>
+                    <article class="work row mx-0 gy-2">
+                        <div class="col-md-4 px-0">
+                            <h3>세명대학식</h3>
+                            <small>모바일 앱</small>
+                        </div>
+                        <div class="col-md-8 px-0 ps-md-4">
+                            <p>세명대학교 학생들이 학식 정보를 조회할 수 있는 앱입니다.</p>
 
-                    <div class="project-item">
-                        <div class="row align-items-center g-4">
-                            <div class="col-12">
-                                <h3 class="mb-2">LMS-X</h3>
-                                <h6 class="text-muted mb-2">학습 관리 시스템</h6>
-                                <p class="text-muted mb-3">기간: 2024.09 - 2025.01 · 역할: 팀장 / 백엔드</p>
-                                <p>LMS-X는 학습 관리 시스템으로, 강의 자료 업로드, 과제 제출, 성적 관리 기능을 제공합니다. 백엔드에는 Spring Boot와 MySQL을 사용했고, 데이터 처리를 위해 Apache Kafka를 도입했습니다. 프론트엔드는 Vue.js로 구성되어 있으며, 배포는 AWS EC2를 활용했습니다.</p>
-                                <p class="mt-3"><a href="#" class="btn btn-primary btn-sm" aria-label="프로젝트 보기">자세히 보기</a></p>
-                            </div>
+                            <a href="https://github.com/rigizer/smu-haksik" aria-label="세명대학식 GitHub 저장소">GitHub ↗</a>
                         </div>
-                    </div>
-                    <div class="project-divider" aria-hidden="true"></div>
-
-                    <div class="project-item">
-                        <div class="row align-items-center g-4">
-                            <div class="col-12">
-                                <h3 class="mb-2">세명대학식</h3>
-                                <h6 class="text-muted mb-2">학식정보 조회 App</h6>
-                                <p class="text-muted mb-3">기간: 2024.09 - 2025.01 · 역할: 개인프로젝트 / 백엔드</p>
-                                <p>세명대학식은 대학 내 식당 예약 시스템입니다. 사용자는 모바일 앱을 통해 식당 예약, 메뉴 확인, 결제 기능을 이용할 수 있습니다. 백엔드에는 Spring Boot와 MySQL을 사용했고, 실시간 알림을 위해 Firebase Cloud Messaging을 도입했습니다. 프론트엔드는 Flutter로 구성되어 있으며, 배포는 AWS Amplify를 활용했습니다.</p>
-                                <p class="mt-3"><a href="#" class="btn btn-primary btn-sm" aria-label="프로젝트 보기">자세히 보기</a></p>
-                            </div>
-                        </div>
-                    </div>
+                    </article>
                 </div>
             </section>
 
