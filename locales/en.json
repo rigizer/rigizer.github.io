@@ -18,13 +18,13 @@
   "more": "Seven more projects",
   "ibook": "I Book U",
   "ibookDesc": "I designed APIs, the database and automated deployment for a local library and book review app.",
-  "codespeed": "Codespeed · Team Lead",
+  "codespeed": "Codespeed",
   "codespeedDesc": "Android mock interviews with voice responses, AI grading and facial expression analysis.",
-  "carborn": "CAR-BORN · Team Lead",
+  "carborn": "CAR-BORN",
   "carbornDesc": "I led the team building a blockchain-based used car marketplace.",
-  "bp": "BP Kiosk · Team Lead",
+  "bp": "BP Kiosk",
   "bpDesc": "I led six developers and built APIs and a kiosk server for QR umbrella rentals.",
-  "coffee": "Cobalt Coffee · Team Lead",
+  "coffee": "Cobalt Coffee",
   "coffeeDesc": "I built ordering APIs and Android screens for a two-person café ordering project.",
   "lms": "LMS-X",
   "lmsDesc": "I set up the application, schema and instructor tools for a learning management system.",
@@ -166,5 +166,6 @@
   "close": "Close",
   "copy": "Copy",
   "print": "Save as PDF in the print dialog",
-  "error": "Could not load language file."
+  "error": "Could not load language file.",
+  "teamLead": "Team Lead"
 }
