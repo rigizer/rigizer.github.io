@@ -15,7 +15,7 @@
   "notepadDesc": "A ten-channel collaborative notebook with instant updates and file persistence across restarts.",
   "notepadHow": "Implementation",
   "notepadDetail": "Socket.IO sends changes to connected editors. Each channel restores its contents from disk after restart without a separate database.",
-  "more": "Seven more projects",
+  "more": "Eight more projects",
   "ibook": "I Book U",
   "ibookDesc": "I designed APIs, the database and automated deployment for a local library and book review app.",
   "codespeed": "Codespeed",
@@ -167,5 +167,6 @@
   "copy": "Copy",
   "print": "Save as PDF in the print dialog",
   "error": "Could not load language file.",
-  "teamLead": "Team Lead"
+  "teamLead": "Team Lead",
+  "tmateDesc": "An Android calling app for people who are deaf or hard of hearing. It captions incoming speech in real time and reads typed replies aloud. I led Android development and built the call signaling server."
 }
