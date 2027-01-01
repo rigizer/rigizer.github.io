@@ -50,6 +50,8 @@
   "work.engine": "웹 스크래핑 엔진 개발",
   "work.engine.task": "국내외 온라인 쇼핑몰의 상품정보와 가격 변동 수집",
   "work.engine.did": "Fiddler로 사이트를 분석하고 Jsoup, Beautiful Soup으로 수집 엔진 개발",
+  "work.scale": "규모",
+  "work.engine.scale": "일 100만 건 이상의 데이터 처리",
   "work.hsh": "LG U+ 한눈에쇼핑 API",
   "work.hsh.task": "LG U+ IPTV 홈쇼핑 통합 서비스에서 방송 상품과 온라인 쇼핑몰 상품을 연결",
   "work.hsh.did": "스크래핑 엔진과 상품 매칭 시스템 개발",

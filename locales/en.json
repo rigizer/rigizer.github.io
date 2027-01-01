@@ -50,6 +50,8 @@
   "work.engine": "Web scraping engine",
   "work.engine.task": "Collect product data and price changes from Korean and overseas online stores",
   "work.engine.did": "Analyzed sites with Fiddler and developed the collection engine with Jsoup and Beautiful Soup",
+  "work.scale": "Scale",
+  "work.engine.scale": "Processed more than 1 million records a day",
   "work.hsh": "LG U+ Hannune Shopping API",
   "work.hsh.task": "Link broadcast products with online store listings for LG U+’s IPTV home shopping service",
   "work.hsh.did": "Developed the scraping engine and the product matching system",
