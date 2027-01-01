@@ -62,7 +62,6 @@ function menu(open){
 find('#menu').onclick = () => menu(!find('#links').classList.contains('open'));
 find('#links').onclick = () => menu(false);
 document.addEventListener('keydown', e => { if(e.key==='Escape') menu(false); });
-const more = find('.more');
 let expanded;
 window.onbeforeprint = () => { expanded = [...document.querySelectorAll("details:not([open])")]; expanded.forEach(d => d.open = true); };
 window.onafterprint = () => { expanded?.forEach(d => d.open = false); };
