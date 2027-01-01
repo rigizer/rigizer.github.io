@@ -119,3 +119,4 @@ article details{font-size:15px;margin:12px 0}
 html:lang(ja) .award {word-break:keep-all}
 @media(min-width:901px) {.cases:first-child .case {border-top:0;padding-top:0}}
 [data-i18n="intro"] {white-space:pre-line}
+[data-i18n="work.npu"] {white-space:nowrap}
