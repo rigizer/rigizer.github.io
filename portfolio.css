@@ -118,3 +118,4 @@ article details{font-size:15px;margin:12px 0}
 @media(min-width:901px) {.pair {grid-template-columns:repeat(2,minmax(0,1fr))}}
 html:lang(ja) .award {word-break:keep-all}
 @media(min-width:901px) {.cases:first-child .case {border-top:0;padding-top:0}}
+[data-i18n="intro"] {white-space:pre-line}
