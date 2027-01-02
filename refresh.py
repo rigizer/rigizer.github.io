@@ -18,6 +18,9 @@ own = [repo for repo in repos if not repo['fork']]
 data['languages'] = Counter(r['language'] for r in own if r['language']).most_common(5)
 data['repos'] = {r['name']:[r['stargazers_count'],r['forks_count']] for r in own
                  if r['name'] in ('galaxybook3go-ubuntu','notepad','nds-subway','codespeed','kiosk-bp','LMS-X','cobalt_coffee')}
+for path in ('potatohyun/CAR-BORN',):
+    repo = github('repos/'+path)
+    data['repos'][repo['name']] = [repo['stargazers_count'],repo['forks_count']]
 data['release'] = github('repos/rigizer/galaxybook3go-ubuntu/releases/latest')['tag_name']
 data['commits'] = [[c['sha'][:7],c['commit']['message'].splitlines()[0]] for c in github('repos/rigizer/galaxybook3go-ubuntu/commits?per_page=3')]
 def calendar(html):
