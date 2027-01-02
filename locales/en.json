@@ -11,7 +11,7 @@
   "notepadDesc": "A ten-channel collaborative notebook with instant updates and file persistence across restarts.",
   "notepadHow": "Implementation",
   "notepadDetail": "Socket.IO sends changes to connected editors. Each channel restores its contents from disk after restart without a separate database.",
-  "subway": "Korean Subway Map",
+  "subway": "Korea Nationwide Subway Map",
   "subwayDesc": "A homebrew Korean subway map app for Nintendo DS. Switch between current and planned maps of the Seoul area, Busan, Daegu, Daejeon and Gwangju, scroll by touch and find stations by their initial consonants.",
   "subwayHow": "Implementation",
   "subwayDetail": "Newly built in C with BlocksDS. Maps are split into compressed 64×64 pixel blocks, and only the visible area is unpacked. It has been tested in an emulator, but not yet on a real console.",
