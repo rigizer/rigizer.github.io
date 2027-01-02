@@ -1,17 +1,23 @@
+const version = new URL(document.currentScript.src).search;
 const root = document.documentElement;
+function recall(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function remember(key, value) {
+  try { localStorage.setItem(key, value); } catch {}
+}
 const find = selector => document.querySelector(selector);
 const theme = find('#theme');
 function applyTheme(light) {
   root.classList.toggle('light', light);
   theme.textContent = light ? '☾' : '☀';
 }
-applyTheme(localStorage.theme === 'light');
+applyTheme(recall('theme') === 'light');
 theme.onclick = () => {
   applyTheme(!root.classList.contains('light'));
-  localStorage.theme = root.classList.contains('light') ? 'light' : 'dark';
+  remember('theme', root.classList.contains('light') ? 'light' : 'dark');
 };
 const language = find('#lang');
-let messages = {};
 let requestId = 0;
 const supported = ['ko', 'en', 'ja'];
 const nodes = [...document.querySelectorAll('[data-i18n]')];
@@ -22,10 +28,34 @@ const attributes = [
   [find('#resume'), 'title', 'print'],
   ...Array.from(document.querySelectorAll('[data-alt]'), img => [img, 'alt', img.dataset.alt])
 ];
+// The page itself is written in Korean, so its own text is the fallback for every key.
+const builtIn = {unit: '개', single: '개', copy: '복사', error: '언어 파일을 불러오지 못했습니다.'};
+nodes.forEach(n => { builtIn[n.dataset.i18n] = n.textContent; });
+attributes.forEach(([node, attr, key]) => { builtIn[key] = node.getAttribute(attr); });
+let messages = builtIn;
+async function loadLocale(code) {
+  let partial;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt) await new Promise(resolve => setTimeout(resolve, attempt * 700));
+    try {
+      const response = await fetch('locales/' + code + '.json' + version, {
+        cache: attempt ? 'reload' : 'default',
+        signal: AbortSignal.timeout(8000)
+      });
+      if (!response.ok) throw new Error(response.status);
+      const dict = await response.json();
+      if (Object.keys(builtIn).every(key => typeof dict[key] === 'string')) return dict;
+      partial = dict;
+    } catch {}
+  }
+  if (partial) return {...builtIn, ...partial};
+  if (code === 'ko') return builtIn;
+  throw new Error('Locale unavailable');
+}
 function updateUnits() {
   document.querySelectorAll('[data-count]').forEach(node => {
     const count = node.dataset.count;
-    node.textContent = count + (messages[count === '1' ? 'single' : 'unit'] ?? '개');
+    node.textContent = count + messages[count === '1' ? 'single' : 'unit'];
   });
 }
 async function switchLanguage(code) {
@@ -33,27 +63,23 @@ async function switchLanguage(code) {
   const notice = find('#notice');
   notice.textContent = '';
   try {
-    const response = await fetch('locales/' + code + '.json');
-    if (!response.ok) throw new Error(response.status);
-    const dict = await response.json();
+    const dict = await loadLocale(code);
     if (id !== requestId) return;
-    const keys = [...nodes.map(n => n.dataset.i18n), ...attributes.map(a => a[2]), 'unit','single','copy','error'];
-    if (!keys.every(k => typeof dict[k] === 'string')) throw new Error('Incomplete locale');
     messages = dict;
     nodes.forEach(n => { n.textContent = dict[n.dataset.i18n]; });
     attributes.forEach(([node, attr, key]) => node.setAttribute(attr, dict[key]));
     document.querySelectorAll('.copy').forEach(n => n.title = dict.copy);
     root.lang = language.value = code;
     updateUnits();
-    try { localStorage.setItem('portfolioLanguage', code); } catch {}
+    remember('portfolioLanguage', code);
   } catch {
     if (id !== requestId) return;
     language.value = root.lang;
-    notice.textContent = messages.error || '언어 파일을 불러오지 못했습니다.';
+    notice.textContent = messages.error;
   }
 }
 language.onchange = () => switchLanguage(language.value);
-const saved = localStorage.getItem('portfolioLanguage');
+const saved = recall('portfolioLanguage');
 switchLanguage(supported.includes(saved) ? saved : 'ko');
 function menu(open){
   find('#links').classList.toggle('open',open);
@@ -95,7 +121,7 @@ function addLink(parent,url,title){
   a.textContent = title+' ↗';
   find(parent).append(a);
 }
-fetch('activity.json').then(response => response.json()).then(data => {
+fetch('activity.json', {cache: 'no-cache'}).then(response => response.json()).then(data => {
   for(const [day,level] of Object.entries(data.calendar || {})){
     const cell = document.createElement("i");
     cell.title = day+" · "+level+"/4";
