@@ -14,7 +14,7 @@
   "subway": "Korea Nationwide Subway Map",
   "subwayDesc": "A homebrew nationwide Korean subway map app for Nintendo DS. Switch between current and planned maps of the Seoul area, Busan, Daegu, Daejeon and Gwangju, scroll by touch, zoom in and out, and find stations by their initial consonants.",
   "subwayHow": "Implementation",
-  "subwayDetail": "Newly built in C with BlocksDS. Maps are split into compressed 64×64 pixel blocks, and only the visible area is unpacked. Confirmed running on the EDGE flashcart.",
+  "subwayDetail": "Newly built in C with BlocksDS. Maps are split into compressed 64×64 pixel blocks, and only the visible area is unpacked. Confirmed running in an emulator.",
   "subwayLink": "Project page ↗",
   "ibook": "I Book U",
   "ibookDesc": "I designed APIs, the database and automated deployment for a local library and book review app.",
