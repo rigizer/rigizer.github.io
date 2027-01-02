@@ -45,7 +45,7 @@ article,.cert>div{background:var(--panel);border:1px solid var(--line);border-ra
 article:hover{border-color:var(--blue)}
 .pad,.cert>div{padding:23px}
 article p,.row p{font-size:16px;margin:10px 0}
-article a{font-size:14px;font-weight:bold}
+article a{font-size:14px;font-weight:bold;white-space:nowrap}
 code{display:block;margin:14px 0;color:var(--blue)}
 .visual{height:166px;display:grid;place-items:center;background:radial-gradient(#fff2 1px,transparent 1px) 0 0/15px 15px,linear-gradient(130deg,#132863,#2768ea);color:white}
 .v1{background-color:#121f38;background-image:linear-gradient(125deg,#101b3b,#224876)}
@@ -58,8 +58,16 @@ code{display:block;margin:14px 0;color:var(--blue)}
 .laptop:after{content:"";position:absolute;bottom:-13px;left:-17px;width:165px;height:9px;background:#cee6ff;border-radius:0 0 9px 9px}
 .note{width:126px;height:89px;font:bold 32px Arial;color:#6237e0;transform:rotate(7deg)!important;border-top:15px solid #bdaaff;background:repeating-linear-gradient(white 0 19px,#e1dfff 19px 20px)}
 .note span{color:#fe708d}
-.ds{width:84px;height:126px;background:#dfe7f2;border:5px solid #dfe7f2;box-sizing:content-box;overflow:hidden;transform:rotate(-4deg)!important}
+.ds,.shot{background:#dfe7f2;border:5px solid #dfe7f2;box-sizing:content-box;overflow:hidden;transform:rotate(-4deg)!important}
+.ds{width:84px;height:126px}
 .ds img{display:block;width:100%;height:100%}
+.shot{max-width:78%;color:#101931;font-size:13px}
+.shot img{display:block;width:auto;height:auto;max-width:100%;max-height:118px}
+.visual:has(.tall){overflow:hidden}
+.shot.tall{width:150px;height:160px;align-self:start;margin-top:22px}
+.shot.tall img{width:100%;max-height:none}
+.v4{background:linear-gradient(125deg,#1d2f6f,#4b8df0)}
+.v5{background:linear-gradient(125deg,#4a1230,#c2456b)}
 .skills,.cert{margin-top:36px;font-size:15px}.skills b{display:block;color:var(--ink);font-size:20px}
 .row{display:grid;grid-template-columns:24% 1fr;border-top:1px solid var(--line);padding:20px 0}
 .sub{margin:44px 0 20px}.copy{display:block;margin-top:10px;padding:6px 9px}.copy:after{content:" ⧉"}
