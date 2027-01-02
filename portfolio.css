@@ -45,7 +45,7 @@ article,.cert>div{background:var(--panel);border:1px solid var(--line);border-ra
 article:hover{border-color:var(--blue)}
 .pad,.cert>div{padding:23px}
 article p,.row p{font-size:16px;margin:10px 0}
-article a{font-size:14px;font-weight:bold}
+article a{font-size:14px;font-weight:bold;white-space:nowrap}
 code{display:block;margin:14px 0;color:var(--blue)}
 .visual{height:166px;display:grid;place-items:center;background:radial-gradient(#fff2 1px,transparent 1px) 0 0/15px 15px,linear-gradient(130deg,#132863,#2768ea);color:white}
 .v1{background-color:#121f38;background-image:linear-gradient(125deg,#101b3b,#224876)}
